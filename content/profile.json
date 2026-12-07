@@ -1,0 +1,99 @@
+{
+  "person": {
+    "name": "Taeyoon Kim",
+    "initials": "TK",
+    "role": "Ph.D. student in mathematics",
+    "department": "Department of Mathematics",
+    "institution": "Kyungpook National University",
+    "location": "Daegu, South Korea",
+    "email": "kty6690@knu.ac.kr",
+    "website": "https://ty-tlog.github.io/",
+    "github": "https://github.com/TY-tlog",
+    "specialty": "nonlinear dynamics"
+  },
+  "people": {
+    "hwang": {
+      "name": "Jaewoo Hwang"
+    },
+    "do": {
+      "name": "Younghae Do",
+      "url": "https://research.knu.ac.kr/en/persons/younghae-do/"
+    },
+    "lai": {
+      "name": "Ying-Cheng Lai"
+    }
+  },
+  "research": {
+    "summary": "My research focuses on membrane dynamics and machine learning, with an emphasis on nonlinear dynamical systems.",
+    "interests": [
+      "Nonlinear dynamics",
+      "Membrane dynamics",
+      "Machine learning and reservoir computing"
+    ],
+    "recent_work": "My recent work uses reservoir computing to model and predict spatiotemporal chaos from data."
+  },
+  "education": [
+    {
+      "program": "Integrated M.S.-Ph.D. program in mathematics",
+      "institution": "Kyungpook National University",
+      "start_year": 2019,
+      "end_year": null,
+      "entry_only": false,
+      "note": "Doctoral studies in progress.",
+      "advisor": "do"
+    },
+    {
+      "program": "Undergraduate program in mathematics",
+      "institution": "Kyungpook National University",
+      "start_year": 2012,
+      "end_year": null,
+      "entry_only": true,
+      "note": "",
+      "advisor": null
+    }
+  ],
+  "affiliations": [
+    {
+      "role": "Researcher",
+      "name": "Nonlinear Dynamics & Mathematical Application Center",
+      "abbreviation": "NDMAC",
+      "program": "Science Research Center",
+      "program_abbreviation": "SRC",
+      "institution": "Kyungpook National University",
+      "url": "https://research.knu.ac.kr/en/organisations/nonlinear-dynamics-mathematical-application-center/",
+      "period": "Current"
+    }
+  ],
+  "papers": [
+    {
+      "id": "plb-ngrc",
+      "title": "Dual locality for data-driven prediction of spatiotemporal chaos with next-generation reservoir computing",
+      "authors": [
+        "hwang",
+        "self",
+        "do",
+        "lai"
+      ],
+      "equal_contributors": [
+        "hwang",
+        "self"
+      ],
+      "status": "submitted",
+      "year": null,
+      "venue": "",
+      "doi": "",
+      "summary": "We introduce parallel locality-blended next-generation reservoir computing (PLB-NGRC), which combines locality in physical space with locality in the space of local states. We evaluate the method on benchmark dynamical systems and atmospheric observations.",
+      "abstract": "Reproducing the long-term behavior of high-dimensional spatiotemporal systems from data alone, without governing equations, remains a fundamental challenge in nonlinear dynamics. Parallel next-generation reservoir computing (P-NGRC) handles the dimensionality by building polynomial features from neighboring sites and sharing one readout across space, but a single polynomial cannot represent strongly non-polynomial local dynamics. Locality-blended NGRC (LB-NGRC) combines low-order polynomials fitted in different regions of phase space, but it has been demonstrated only for a two-dimensional map, and partitioning the full phase space of an extended system is impractical. We introduce parallel locality-blended NGRC (PLB-NGRC) and demonstrate that it outperforms P-NGRC for several benchmark systems including the Kuramoto–Sivashinsky equation and a real-world system. In particular, PLB-NGRC partitions the low-dimensional space of local states, pools the local states of all sites into each region, fits each regional polynomial with the same weights that blend the regions in prediction, and applies the blended model at every site, so that the number of regions is independent of the system size. For the Lorenz-96 system, PLB-NGRC matches P-NGRC. For a coupled Ikeda map and an extended Thomas system, whose local dynamics are transcendental, P-NGRC loses the chaotic attractor or diverges, whereas PLB-NGRC reproduces the attractor, its long-term statistics, and a positive largest Lyapunov exponent, also under observational noise. For partially observed daily 500 hPa geopotential height along a latitude circle and over a latitude band, PLB-NGRC outperforms persistence for about two days and generates stable long-term evolutions with realistic amplitudes and structures. Combining locality in physical space and in the space of local states, which we call dual locality, thus provides a scalable route to data-driven modeling of spatiotemporal chaos.",
+      "links": [
+        {
+          "label": "Code (GitHub)",
+          "url": "https://github.com/TY-tlog/PLB-NGRC"
+        },
+        {
+          "label": "Data & results",
+          "url": "https://doi.org/10.5281/zenodo.24548630"
+        }
+      ]
+    }
+  ]
+}
