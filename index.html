@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic homepage of Taeyoon Kim. Research in nonlinear dynamics, membrane dynamics, and machine learning.">
+  <title>About me — Taeyoon Kim</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <nav class="masthead-inner" aria-label="Main navigation">
+      <a class="site-name" href="#about">Taeyoon Kim</a>
+      <div class="nav-links"><a href="#research">Research</a><a href="#writing">Manuscripts</a><a href="#news">News</a><a href="#cv">CV</a><a href="#contact">Contact</a></div>
+    </nav>
+  </header>
+  <div class="page">
+    <aside class="profile" aria-label="Researcher profile">
+      <!-- Replace this placeholder with <img class="portrait" src="portrait.jpg" alt="Taeyoon Kim"> and add your photograph to this folder. -->
+      <div class="portrait-placeholder" role="img" aria-label="Profile photograph placeholder"><svg viewBox="0 0 160 190" aria-hidden="true"><circle cx="80" cy="67" r="29"/><path d="M23 174c0-43 23-64 57-64s57 21 57 64"/></svg><span>Your photo</span></div>
+      <h1>Taeyoon Kim</h1>
+      <p class="bio">Ph.D. Student in Mathematics<br>Kyungpook National University<br>Researcher, NDMAC (SRC)</p>
+      <ul class="profile-info">
+        <li><span class="icon" aria-hidden="true">⌖</span><span>Daegu, South Korea</span></li>
+        <li><span class="icon" aria-hidden="true">✉</span><a href="mailto:kty6690@knu.ac.kr">Email</a></li>
+        <li><span class="icon" aria-hidden="true">⌘</span><a href="https://github.com/TY-tlog">GitHub</a></li>
+        <li><span class="icon" aria-hidden="true">▤</span><a href="#cv">Curriculum vitae</a></li>
+      </ul>
+      <!-- Add only real profile links, e.g. Google Scholar, ORCID, GitHub. No dummy links are displayed. -->
+    </aside>
+    <main id="main">
+      <section id="about">
+        <h2>About me</h2>
+        <p>I am <strong>Taeyoon Kim</strong>, a Ph.D. student in mathematics at <strong>Kyungpook National University</strong>, specializing in <strong>nonlinear dynamics</strong>. I joined the integrated M.S.–Ph.D. program in 2019 and am advised by <a href="https://research.knu.ac.kr/en/persons/younghae-do/">Prof. Younghae Do (도영해)</a>.</p>
+        <p>I am also a researcher at the <a href="https://research.knu.ac.kr/en/organisations/nonlinear-dynamics-mathematical-application-center/">Nonlinear Dynamics &amp; Mathematical Application Center (NDMAC)</a>, an SRC at Kyungpook National University.</p>
+        <p>My current work focuses on <strong>membrane dynamics</strong> and <strong>machine learning</strong>. I approach these topics from the perspective of nonlinear dynamical systems.</p>
+        <div id="research" class="research">
+          <p>My current research interests include:</p>
+          <ul class="interests">
+            <li><strong>Nonlinear dynamics:</strong> The mathematical study of dynamical systems and their behavior.</li>
+            <li><strong>Membrane dynamics:</strong> Understanding the dynamics of membrane systems.</li>
+            <li><strong>Machine learning:</strong> Learning-based approaches to studying dynamical behavior.</li>
+          </ul>
+          <p>My recent work develops reservoir-computing methods for data-driven prediction of spatiotemporal chaos.</p>
+        </div>
+      </section>
+      <section id="news">
+        <h2>Recent News</h2>
+        <ul class="news"><li>I submitted my first manuscript, “<a href="#writing">Dual locality for data-driven prediction of spatiotemporal chaos with next-generation reservoir computing</a>.”</li></ul>
+      </section>
+      <section id="writing">
+        <h2>Manuscripts</h2>
+        <!-- Keep submitted work separate from accepted/published work. -->
+        <article class="paper">
+          <h3>Dual locality for data-driven prediction of spatiotemporal chaos with next-generation reservoir computing</h3>
+          <p class="authors">Jaewoo Hwang<sup>*</sup>, <strong>Taeyoon Kim<sup>*</sup></strong>, Younghae Do, and Ying-Cheng Lai.</p>
+          <p class="citation">Submitted.</p>
+          <p class="authors"><sup>*</sup> Equal contribution.</p>
+          <p>We introduce parallel locality-blended next-generation reservoir computing (PLB-NGRC), combining locality in physical space and in the space of local states. The method learns spatiotemporal chaotic dynamics from data and is evaluated on benchmark systems and atmospheric observations.</p>
+          <details><summary>Abstract</summary><p>Reproducing the long-term behavior of high-dimensional spatiotemporal systems from data alone, without governing equations, remains a fundamental challenge in nonlinear dynamics. Parallel next-generation reservoir computing (P-NGRC) handles the dimensionality by building polynomial features from neighboring sites and sharing one readout across space, but a single polynomial cannot represent strongly non-polynomial local dynamics. Locality-blended NGRC (LB-NGRC) combines low-order polynomials fitted in different regions of phase space, but it has been demonstrated only for a two-dimensional map, and partitioning the full phase space of an extended system is impractical. We introduce parallel locality-blended NGRC (PLB-NGRC) and demonstrate that it outperforms P-NGRC for several benchmark systems including the Kuramoto–Sivashinsky equation and a real-world system. In particular, PLB-NGRC partitions the low-dimensional space of local states, pools the local states of all sites into each region, fits each regional polynomial with the same weights that blend the regions in prediction, and applies the blended model at every site, so that the number of regions is independent of the system size. For the Lorenz-96 system, PLB-NGRC matches P-NGRC. For a coupled Ikeda map and an extended Thomas system, whose local dynamics are transcendental, P-NGRC loses the chaotic attractor or diverges, whereas PLB-NGRC reproduces the attractor, its long-term statistics, and a positive largest Lyapunov exponent, also under observational noise. For partially observed daily 500 hPa geopotential height along a latitude circle and over a latitude band, PLB-NGRC outperforms persistence for about two days and generates stable long-term evolutions with realistic amplitudes and structures. Combining locality in physical space and in the space of local states, which we call dual locality, thus provides a scalable route to data-driven modeling of spatiotemporal chaos.</p></details>
+          <!-- Add Preprint / Code / Data links here only when the resources are available. -->
+        </article>
+      </section>
+      <section id="cv">
+        <h2>Academic Experience</h2>
+        <ul class="experience">
+          <li><strong>2019 – Present.</strong> Integrated M.S.–Ph.D. Program in Mathematics, Kyungpook National University — currently pursuing the Ph.D.<br><span class="secondary">Advisor: <a href="https://research.knu.ac.kr/en/persons/younghae-do/">Prof. Younghae Do</a></span></li>
+          <li><strong>2012.</strong> Entered the undergraduate program in Mathematics, Kyungpook National University.</li>
+          <li><strong>Current affiliation.</strong> Researcher, Nonlinear Dynamics &amp; Mathematical Application Center (NDMAC, SRC), Kyungpook National University.</li>
+        </ul>
+        <p class="cv-note">Full curriculum vitae: PDF forthcoming.</p>
+        <!-- Add cv.pdf beside index.html and replace the paragraph above with <p><a href="cv.pdf">Download CV (PDF)</a></p>. -->
+      </section>
+      <section id="contact">
+        <h2>Contact Information</h2>
+        <address>Taeyoon Kim<br>Department of Mathematics<br>Kyungpook National University<br>Nonlinear Dynamics &amp; Mathematical Application Center (NDMAC)<br>Daegu, South Korea</address>
+        <p>Email: <a class="email" href="mailto:kty6690@knu.ac.kr">kty6690@knu.ac.kr</a></p>
+        <!-- Replace with a mailto link after entering your real address. -->
+      </section>
+    </main>
+  </div>
+  <footer class="footer"><div class="footer-inner"><a href="#top">Back to top</a><p>© 2026 Taeyoon Kim.</p></div></footer>
+</body>
+</html>
