@@ -88,3 +88,24 @@ python3 -m http.server 8000 --directory _site
 - `.github/workflows/pages.yml`: 검사 → 생성 → GitHub Pages 배포
 
 첫 논문 코드 저장소: https://github.com/TY-tlog/PLB-NGRC (공동저자의 원본 저장소를 포크)
+
+## Google 검색 노출 관리
+
+빌드 시 페이지별 제목·설명, canonical URL, Open Graph, Person/ProfilePage 구조화 데이터,
+`robots.txt`, `sitemap.xml`을 생성합니다. 이름·소속·연구 분야는 기존 프로필에서 가져옵니다.
+검색 노출과 순위는 Google이 결정하며 즉시 반영되지는 않습니다.
+
+Search Console에서 URL 접두어 속성 `https://ty-tlog.github.io/`를 추가하고 HTML 태그 인증을 선택하세요.
+발급받은 `content` 값만 `content/profile.json`의 최상위 필드로 추가하면 자동 배포됩니다:
+
+```json
+"seo": {"google_site_verification": "발급받은 실제 content 값"}
+```
+
+배포 후 소유권 확인을 완료하고 `https://ty-tlog.github.io/sitemap.xml`을 제출하세요.
+URL 검사에서 홈페이지와 논문 페이지의 색인 생성을 요청할 수 있습니다.
+검증용 값이 없으면 해당 태그는 출력하지 않습니다.
+
+개인 도메인을 연결할 때는 먼저 도메인 소유권 확인, DNS, GitHub Pages의 Custom domain 및 HTTPS를 설정한 뒤
+`person.website`를 새 대표 HTTPS 주소로 변경하세요. 그러면 CV 링크·canonical·사이트맵도 함께 갱신됩니다.
+도메인을 변경하는 것만으로 DNS나 호스팅 설정이 자동으로 변경되지는 않습니다.

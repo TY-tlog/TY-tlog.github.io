@@ -90,6 +90,26 @@ class BuildTest(unittest.TestCase):
         for heading in ['Publications','Accepted papers','Preprints','Submitted manuscripts']:
             self.assertIn(heading,' '.join(pages['publications.html'].text))
 
+    def test_search_metadata_and_sitemap_follow_profile(self):
+        import re
+        import xml.etree.ElementTree as ET
+        self.data['person'].update(name='Example <Researcher>', website='https://example.org/lab/')
+        self.data['seo'] = {'google_site_verification': 'example-verification-token'}
+        self.generate()
+        for filename, suffix in [('index.html', ''), ('publications.html', 'publications.html')]:
+            html = (self.output/filename).read_text()
+            canonical = 'https://example.org/lab/' + suffix
+            self.assertIn(f'<link rel="canonical" href="{canonical}">', html)
+            self.assertIn('name="google-site-verification" content="example-verification-token"', html)
+            data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1))
+            self.assertEqual(data['@graph'][0]['name'], 'Example <Researcher>')
+            self.assertEqual(data['@graph'][1]['url'], canonical)
+            self.assertNotIn('<Researcher>', html)
+        root = ET.parse(self.output/'sitemap.xml').getroot()
+        urls = [el.text for el in root.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertEqual(urls, ['https://example.org/lab/', 'https://example.org/lab/publications.html', 'https://example.org/lab/cv.pdf'])
+        self.assertIn('Sitemap: https://example.org/lab/sitemap.xml', (self.output/'robots.txt').read_text())
+
     def test_invalid_profile_does_not_overwrite_existing_files(self):
         self.generate()
         before=(self.output/'index.html').read_bytes()

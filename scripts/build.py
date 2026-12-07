@@ -129,6 +129,44 @@ def updated_date(data_path):
     return f'{date:%B} {date.day}, {date.year}', date.year
 
 
+def search_head(d, papers_page=False):
+    p = d['person']
+    base = p['website'].rstrip('/') + '/'
+    canonical = base + ('publications.html' if papers_page else '')
+    title = (p['name'] + ' | Papers' if papers_page else
+             p['name'] + ' | Nonlinear Dynamics | ' + p['institution'])
+    description = (f"Papers by {p['name']} on nonlinear dynamics, membrane dynamics and machine learning."
+                   if papers_page else
+                   f"{p['name']}, {p['role']} at {p['institution']}. " + d['research']['summary'])
+    person = {'@type': 'Person', '@id': base + '#person', 'name': p['name'],
+              'url': base, 'jobTitle': p['role'], 'sameAs': [p['github']],
+              'affiliation': [{'@type': 'Organization', 'name': p['institution']}] +
+                             [{'@type': 'Organization', 'name': a['name'], 'url': a['url']} for a in d['affiliations']],
+              'knowsAbout': d['research']['interests']}
+    page = {'@type': 'CollectionPage' if papers_page else 'ProfilePage',
+            '@id': canonical + '#webpage', 'url': canonical, 'name': title,
+            'description': description, 'inLanguage': 'en',
+            'mainEntity': {'@id': base + '#person'}}
+    if papers_page:
+        page['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': paper['title'],
+             'url': canonical + '#' + paper['id']} for i, paper in enumerate(d['papers'])]}
+        page['about'] = {'@id': base + '#person'}
+    structured = json.dumps({'@context': 'https://schema.org', '@graph': [person, page]}, ensure_ascii=False).replace('<', '\\u003c')
+    tags = [f'<title>{e(title)}</title>', f'<meta name="description" content="{e(description)}">',
+            f'<meta name="author" content="{e(p["name"])}">',
+            '<meta name="robots" content="index, follow">',
+            f'<link rel="canonical" href="{e(canonical)}">']
+    for key, value in {'og:type': 'website', 'og:site_name': p['name'], 'og:title': title,
+                       'og:description': description, 'og:url': canonical, 'og:locale': 'en_US'}.items():
+        tags.append(f'<meta property="{key}" content="{e(value)}">')
+    token = d.get('seo', {}).get('google_site_verification', '')
+    if token:
+        tags.append(f'<meta name="google-site-verification" content="{e(token)}">')
+    tags.append(f'<script type="application/ld+json">{structured}</script>')
+    return '\n'.join(tags)
+
+
 def render_html(d, date, copyright_year, papers_page=False):
     p=d['person']; r=d['research']; affs=d['affiliations']
     home='index.html' if papers_page else ''
@@ -170,7 +208,7 @@ def render_html(d, date, copyright_year, papers_page=False):
 <section id="cv"><h2>Education &amp; affiliation</h2><ul class="experience">{''.join(education)}</ul><p class="cv-note"><a href="cv.pdf">Download CV (PDF)</a> · Updated {date}</p></section>
 <section id="contact"><h2>Contact</h2><address>{e(p['name'])}<br>{e(p['department'])}<br>{e(p['institution'])}{''.join('<br>'+e(a['name']) for a in affs)}<br>{e(p['location'])}</address><p>Email: {anchor('mailto:'+p['email'],p['email'])}</p></section>'''
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{e(p['name'])} — {e(', '.join(r['interests']))}"><title>{'Papers' if papers_page else 'About me'} — {e(p['name'])}</title><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead" id="top"><nav class="masthead-inner" aria-label="Main navigation"><a class="site-name" href="{home}#about">{e(p['name'])}</a><div class="nav-links">{nav}</div></nav></header><div class="page">{sidebar}<main id="main">{body}</main></div><footer class="footer"><div class="footer-inner"><a href="#top">Back to top</a><p>© {copyright_year} {e(p['name'])}.</p></div></footer></body></html>\n'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{search_head(d, papers_page)}<link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead" id="top"><nav class="masthead-inner" aria-label="Main navigation"><a class="site-name" href="{home}#about">{e(p['name'])}</a><div class="nav-links">{nav}</div></nav></header><div class="page">{sidebar}<main id="main">{body}</main></div><footer class="footer"><div class="footer-inner"><a href="#top">Back to top</a><p>© {copyright_year} {e(p['name'])}.</p></div></footer></body></html>\n'''
 
 
 def render_pdf(d, date, path):
@@ -230,6 +268,12 @@ def build(data_path, out):
         (out/name).write_text(render_html(d,date,year,is_papers),encoding='utf-8')
     render_pdf(d,date,out/'cv.pdf')
     shutil.copyfile(ROOT/'styles.css',out/'styles.css')
+    base = d['person']['website'].rstrip('/') + '/'
+    urls = [base, base + 'publications.html', base + 'cv.pdf']
+    (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+        ''.join('<url><loc>' + e(url) + '</loc></url>' for url in urls) + '</urlset>\n', encoding='utf-8')
+    (out/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: ' + base + 'sitemap.xml\n', encoding='utf-8')
     (out/'.nojekyll').touch()
     return d
 
