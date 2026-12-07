@@ -12,4 +12,8 @@ Research in nonlinear dynamics, membrane dynamics, and machine learning.
 
 GitHub Pages publishes the root of the `main` branch. Push changes to update the website.
 
-To add a portrait, place `portrait.jpg` beside `index.html` and replace the placeholder using the HTML comment. To add a CV, place `cv.pdf` here and replace the forthcoming note with a link.
+To add a portrait, place `portrait.jpg` beside `index.html` and replace the placeholder using the HTML comment. The CV is published at `cv.pdf`; replace this file and update the date in `index.html` when revising it.
+
+## Research code
+
+[PLB-NGRC](https://github.com/TY-tlog/PLB-NGRC) is a fork of the manuscript's original code repository, [HwangJaewoo/PLB-NGRC](https://github.com/HwangJaewoo/PLB-NGRC).

@@ -12,7 +12,7 @@
   <header class="masthead" id="top">
     <nav class="masthead-inner" aria-label="Main navigation">
       <a class="site-name" href="#about">Taeyoon Kim</a>
-      <div class="nav-links"><a href="#research">Research</a><a href="#writing">Manuscripts</a><a href="#news">News</a><a href="#cv">CV</a><a href="#contact">Contact</a></div>
+      <div class="nav-links"><a href="#research">Research</a><a href="#writing">Manuscripts</a><a href="#news">News</a><a href="cv.pdf">CV</a><a href="#contact">Contact</a></div>
     </nav>
   </header>
   <div class="page">
@@ -25,7 +25,7 @@
         <li><span class="icon" aria-hidden="true">⌖</span><span>Daegu, South Korea</span></li>
         <li><span class="icon" aria-hidden="true">✉</span><a href="mailto:kty6690@knu.ac.kr">Email</a></li>
         <li><span class="icon" aria-hidden="true">⌘</span><a href="https://github.com/TY-tlog">GitHub</a></li>
-        <li><span class="icon" aria-hidden="true">▤</span><a href="#cv">Curriculum vitae</a></li>
+        <li><span class="icon" aria-hidden="true">▤</span><a href="cv.pdf">Curriculum vitae (PDF)</a></li>
       </ul>
       <!-- Add only real profile links, e.g. Google Scholar, ORCID, GitHub. No dummy links are displayed. -->
     </aside>
@@ -59,7 +59,7 @@
           <p class="authors"><sup>*</sup> Equal contribution.</p>
           <p>We introduce parallel locality-blended next-generation reservoir computing (PLB-NGRC), combining locality in physical space and in the space of local states. The method learns spatiotemporal chaotic dynamics from data and is evaluated on benchmark systems and atmospheric observations.</p>
           <details><summary>Abstract</summary><p>Reproducing the long-term behavior of high-dimensional spatiotemporal systems from data alone, without governing equations, remains a fundamental challenge in nonlinear dynamics. Parallel next-generation reservoir computing (P-NGRC) handles the dimensionality by building polynomial features from neighboring sites and sharing one readout across space, but a single polynomial cannot represent strongly non-polynomial local dynamics. Locality-blended NGRC (LB-NGRC) combines low-order polynomials fitted in different regions of phase space, but it has been demonstrated only for a two-dimensional map, and partitioning the full phase space of an extended system is impractical. We introduce parallel locality-blended NGRC (PLB-NGRC) and demonstrate that it outperforms P-NGRC for several benchmark systems including the Kuramoto–Sivashinsky equation and a real-world system. In particular, PLB-NGRC partitions the low-dimensional space of local states, pools the local states of all sites into each region, fits each regional polynomial with the same weights that blend the regions in prediction, and applies the blended model at every site, so that the number of regions is independent of the system size. For the Lorenz-96 system, PLB-NGRC matches P-NGRC. For a coupled Ikeda map and an extended Thomas system, whose local dynamics are transcendental, P-NGRC loses the chaotic attractor or diverges, whereas PLB-NGRC reproduces the attractor, its long-term statistics, and a positive largest Lyapunov exponent, also under observational noise. For partially observed daily 500 hPa geopotential height along a latitude circle and over a latitude band, PLB-NGRC outperforms persistence for about two days and generates stable long-term evolutions with realistic amplitudes and structures. Combining locality in physical space and in the space of local states, which we call dual locality, thus provides a scalable route to data-driven modeling of spatiotemporal chaos.</p></details>
-          <!-- Add Preprint / Code / Data links here only when the resources are available. -->
+          <p class="paper-links"><a href="https://github.com/TY-tlog/PLB-NGRC">Code (GitHub)</a> · <a href="https://doi.org/10.5281/zenodo.24548630">Data &amp; results</a></p>
         </article>
       </section>
       <section id="cv">
@@ -69,8 +69,7 @@
           <li><strong>2012.</strong> Entered the undergraduate program in Mathematics, Kyungpook National University.</li>
           <li><strong>Current affiliation.</strong> Researcher, Nonlinear Dynamics &amp; Mathematical Application Center (NDMAC, SRC), Kyungpook National University.</li>
         </ul>
-        <p class="cv-note">Full curriculum vitae: PDF forthcoming.</p>
-        <!-- Add cv.pdf beside index.html and replace the paragraph above with <p><a href="cv.pdf">Download CV (PDF)</a></p>. -->
+        <p class="cv-note"><a href="cv.pdf">Download CV (PDF)</a> · Updated December 7, 2026</p>
       </section>
       <section id="contact">
         <h2>Contact Information</h2>
