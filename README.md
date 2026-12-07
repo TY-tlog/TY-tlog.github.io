@@ -4,9 +4,9 @@
 
 저장하면 GitHub Actions가 메인 홈페이지, 논문 목록, 영문 CV PDF를 함께 생성하고 배포합니다.
 
-- 홈페이지: https://ty-tlog.github.io/
-- 논문 목록: https://ty-tlog.github.io/publications.html
-- CV PDF: https://ty-tlog.github.io/cv.pdf
+- 홈페이지: https://tyoonkim.com/
+- 논문 목록: https://tyoonkim.com/publications.html
+- CV PDF: https://tyoonkim.com/cv.pdf
 - [정보 수정하기](https://github.com/TY-tlog/TY-tlog.github.io/edit/main/content/profile.json)
 - [자동 배포 상태](https://github.com/TY-tlog/TY-tlog.github.io/actions/workflows/pages.yml)
 
@@ -95,14 +95,14 @@ python3 -m http.server 8000 --directory _site
 `robots.txt`, `sitemap.xml`을 생성합니다. 이름·소속·연구 분야는 기존 프로필에서 가져옵니다.
 검색 노출과 순위는 Google이 결정하며 즉시 반영되지는 않습니다.
 
-Search Console에서 URL 접두어 속성 `https://ty-tlog.github.io/`를 추가하고 HTML 태그 인증을 선택하세요.
+Search Console에서 URL 접두어 속성 `https://tyoonkim.com/`를 추가하고 HTML 태그 인증을 선택하세요.
 발급받은 `content` 값만 `content/profile.json`의 최상위 필드로 추가하면 자동 배포됩니다:
 
 ```json
 "seo": {"google_site_verification": "발급받은 실제 content 값"}
 ```
 
-배포 후 소유권 확인을 완료하고 `https://ty-tlog.github.io/sitemap.xml`을 제출하세요.
+배포 후 소유권 확인을 완료하고 `https://tyoonkim.com/sitemap.xml`을 제출하세요.
 URL 검사에서 홈페이지와 논문 페이지의 색인 생성을 요청할 수 있습니다.
 검증용 값이 없으면 해당 태그는 출력하지 않습니다.
 
